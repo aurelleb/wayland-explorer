@@ -1,6 +1,6 @@
 {
   "buildCommand": "yarn build",
-  "outputDirectory": "build/protocols",
+  "outputDirectory": "build",
   "framework": null,
   "devCommand": "yarn start",
   "installCommand": "yarn install",
@@ -8,6 +8,10 @@
     {
       "source": "/api/event",
       "destination": "https://plausible.io/api/event"
+    },
+    {
+      "source": "/protocols/wayland-protocols/:path*",
+      "destination": "/protocols/wayland-protocols-gitlab.html"
     }
   ],
   "redirects": [
