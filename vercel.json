@@ -1,0 +1,56 @@
+{
+  "buildCommand": "yarn build",
+  "outputDirectory": "build/protocols",
+  "framework": null,
+  "devCommand": "yarn start",
+  "installCommand": "yarn install",
+  "rewrites": [
+    {
+      "source": "/api/event",
+      "destination": "https://plausible.io/api/event"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/protocols/",
+      "permanent": false
+    },
+    {
+      "source": "/protocols/kde-screencast",
+      "destination": "/protocols/kde-zkde-screencast-unstable-v1",
+      "permanent": false
+    },
+    {
+      "source": "/protocols/linux-dmabuf-unstable-v1",
+      "destination": "/protocols/linux-dmabuf-v1",
+      "permanent": false
+    },
+    {
+      "source": "/protocols/tablet-unstable-v2",
+      "destination": "/protocols/tablet-v2",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false
+}
